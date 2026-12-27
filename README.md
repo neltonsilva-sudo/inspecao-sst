@@ -15,7 +15,7 @@ Página de teste que usa uma webcam (ex.: Logitech Brio 500) ou fotos para anali
 ## Como usar
 
 1. Abra https://neltonsilva-sudo.github.io/inspecao-sst/ no Google Chrome. O link é sempre o mesmo: o `index.html` é um carregador que busca sempre a versão mais nova (`app.html`), sem cópia antiga do cache.
-2. Cole uma chave do Google Gemini (gratuita, em aistudio.google.com/apikey) ou da Anthropic. A página reconhece pelo prefixo e a chave fica salva só no navegador.
+2. Cole uma chave da API do Claude (sk-ant-..., criada em platform.claude.com). A chave não fica salva: vale só enquanto a aba estiver aberta. Uma chave do Google Gemini também é aceita e só é necessária para transcrever áudios.
 3. Clique em **Ligar câmera**, escolha a câmera e em **Iniciar monitoramento** ou **Capturar quadro** + **Analisar ambiente**.
 
 A análise por imagem apoia, mas não substitui, a inspeção de campo do profissional de SST. Projeto independente do simulador Germano–Ubu.

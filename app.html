@@ -633,8 +633,6 @@ button.sm{padding:6px 12px;font-size:13px}
 .fields{display:grid;gap:12px}
 .fields label{display:grid;gap:5px;font-size:12.5px;color:var(--muted);font-weight:600}
 .fields input{font:400 15px/1.4 var(--f-body)}
-.keyrem{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);cursor:pointer;margin:2px 0 0}
-.keyrem input{width:16px;height:16px;accent-color:var(--signal)}
 .logo-f{display:grid;gap:5px;font-size:12.5px;color:var(--muted);font-weight:600}
 .logo-f img{height:38px;max-width:140px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px}
 @media (max-width:560px){select,input[type=password],input[type=text],input[type=date],textarea,.fields input{font-size:16px}}
@@ -1103,7 +1101,7 @@ button.sm{padding:6px 12px;font-size:13px}
       <svg class="tri" viewBox="0 0 40 36" aria-hidden="true"><path d="M20 2 38 34H2Z" fill="var(--signal)" stroke="var(--signal)" stroke-width="2.5" stroke-linejoin="round"/><rect x="18.4" y="12" width="3.2" height="12" rx="1.2" fill="var(--signal-ink)"/><circle cx="20" cy="28.5" r="1.9" fill="var(--signal-ink)"/></svg>
       <div>
         <h1>Inspeção SST por Câmera</h1>
-        <div class="sub">Riscos pelas NRs, 5S, PDCA e plano 5W2H a partir de imagens do ambiente · <span class="ver">v214</span></div>
+        <div class="sub">Riscos pelas NRs, 5S, PDCA e plano 5W2H a partir de imagens do ambiente · <span class="ver">v215</span></div>
         <div class="by">Por: Nelton Silva</div>
       </div>
     </div>
@@ -1185,7 +1183,7 @@ api:
           </details>
           <div class="row al-save"><button type="button" id="alDir">📁 Salvar alertas em Downloads › Fotos Inspeção SST</button><button type="button" id="alDl">⬇ Baixar fotos dos alertas</button><div class="al-rep"><button type="button" id="alRep" class="sm">📋 Ver relatório de alertas</button><button type="button" id="alRepClr" class="sm danger">🗑 Apagar relatório de alertas</button></div></div>
           <p class="hint" id="alDirInfo" style="margin:0">As fotos com alerta podem ser gravadas automaticamente na pasta "Fotos Inspeção SST" dentro de Downloads (foto .jpg + .txt com data, hora e situações).</p>
-          <p class="hint" id="monInfo">Ligue a câmera e informe a chave (Gemini ou Claude). A cada intervalo, um quadro é capturado e analisado. Risco crítico (e as situações marcadas acima) toca um alerta sonoro. As pessoas não são identificadas.</p>
+          <p class="hint" id="monInfo">Ligue a câmera e informe a chave do Claude. A cada intervalo, um quadro é capturado e analisado. Risco crítico (e as situações marcadas acima) toca um alerta sonoro. As pessoas não são identificadas.</p>
         </div>
         <div id="dlBox" class="stack" hidden>
           <button id="dlBtn" type="button">Baixar versão com câmera ao vivo</button>
@@ -1263,10 +1261,9 @@ api:
           <p class="hint"><b>Documentos:</b> PGR, APR, laudos, checklists, fichas de EPI, relatórios anteriores (PDF, Word, Excel, texto ou foto). <b>Áudios:</b> entrevistas com trabalhadores, relatos do supervisor ou observações faladas (também chegam pelo celular). O sistema transcreve os áudios (com a chave do Gemini) e usa tudo na análise e no relatório. Os arquivos não ficam salvos; o conteúdo é enviado ao serviço de análise escolhido.</p>
         </div>
         <div id="keyBox" class="stack" hidden><details class="mapkey" id="keyDet"><summary>🔑 Chave da API: <span id="keySum">não informada</span> <em>(clique para ver ou alterar)</em></summary>
-          <label class="label" for="apiKey" style="margin:0">Chave da API (Gemini ou Claude)</label>
-          <div class="keyrow"><input id="apiKey" type="password" autocomplete="off" placeholder="AIza... (Gemini, grátis) ou sk-ant-... (Claude)"><button type="button" id="keyEye" class="sm" aria-pressed="false" title="Mostrar a chave">👁 Mostrar</button></div>
-          <label class="keyrem"><input type="checkbox" id="keyRem"> Lembrar a chave neste computador</label>
-          <p class="hint" id="keyHint">Gemini gratuito: crie a chave em aistudio.google.com/apikey. Sem "Lembrar", a chave vale só enquanto esta aba estiver aberta (use em computador compartilhado).</p>
+          <label class="label" for="apiKey" style="margin:0">Chave da API do Claude</label>
+          <div class="keyrow"><input id="apiKey" type="password" autocomplete="off" placeholder="sk-ant-... (Claude)"><button type="button" id="keyEye" class="sm" aria-pressed="false" title="Mostrar a chave">👁 Mostrar</button></div>
+          <p class="hint" id="keyHint">Crie a chave em platform.claude.com e defina lá um limite de gasto. Ela não fica salva: vale só enquanto esta aba estiver aberta. A chave do Gemini (AIza...) também é aceita e só é necessária para transcrever áudios.</p>
         </details></div>
         <button class="primary" id="goBtn" type="button" disabled>Analisar ambiente</button>
         <button id="newInsp" type="button" class="newrep">Limpar tudo e começar novo relatório</button>
@@ -1310,7 +1307,7 @@ api:
         </div>
         <details class="mapkey" id="mKeyBox"><summary>🔑 Chave da API: <span id="mKeySum">não informada</span> <em>(clique para ver ou alterar)</em></summary>
           <label for="mKey">Chave da API (a mesma do quadro 3)</label>
-          <div class="keyrow"><input id="mKey" type="password" autocomplete="off" placeholder="AIza... (Gemini) – cole aqui ou no quadro 3"><button type="button" id="mKeyEye" class="sm" aria-pressed="false">👁 Mostrar</button></div>
+          <div class="keyrow"><input id="mKey" type="password" autocomplete="off" placeholder="sk-ant-... (Claude) – cole aqui ou no quadro 3"><button type="button" id="mKeyEye" class="sm" aria-pressed="false">👁 Mostrar</button></div>
           <small id="mKeySt"></small></details>
         <div class="mapdocs"><p class="label" style="margin:0">Documentos do setor para a análise (opcional)</p>
           <div class="row"><label class="btn">Anexar documentos do setor<input id="mDocPick" type="file" multiple></label></div>
@@ -1349,7 +1346,7 @@ api:
 <section class="phone" id="phone" hidden>
   <header class="ph-top">
     <svg class="tri" viewBox="0 0 40 36" aria-hidden="true"><path d="M20 2 38 34H2Z" fill="var(--signal)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><rect x="18.4" y="12" width="3.2" height="12" rx="1.2" fill="var(--ink)"/><circle cx="20" cy="28.5" r="1.9" fill="var(--ink)"/></svg>
-    <div><h1>Inspeção SST</h1><div class="sub">Câmera do celular · <span class="ver">v214</span></div></div>
+    <div><h1>Inspeção SST</h1><div class="sub">Câmera do celular · <span class="ver">v215</span></div></div>
     <span class="ph-lock"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Criptografada</span></span>
   </header>
   <div id="phAsk" class="stack ph-ask">
@@ -2812,7 +2809,7 @@ async function setNR(n, yes){
   if (!ok || !blobs.length){
     // sem IA ou sem fotos: checklist mínimo para verificação em campo
     d.checklist_nrs.push({nr: code, aplicavel: true, justificativa: "Incluída pelo responsável técnico.", manual: true, itens: [{item: "confirmar item", requisito: `Atender aos requisitos aplicáveis da ${code} – ${def[2]}`, situacao: "Não verificável", evidencia: !blobs.length ? "Sem imagens para análise" : "Checklist não gerado: informe a chave da API", acao: "Verificar em campo"}]});
-    nrErr = !blobs.length ? {n, msg: "Capture ou envie fotos do setor para montar o checklist completo."} : {n, msg: "Informe a chave da API (Gemini ou Claude) para gerar o checklist completo desta NR."};
+    nrErr = !blobs.length ? {n, msg: "Capture ou envie fotos do setor para montar o checklist completo."} : {n, msg: "Informe a chave da API do Claude para gerar o checklist completo desta NR."};
     refreshNR(n); return;
   }
   nrBusy = n; refreshNR(n);
@@ -2930,16 +2927,11 @@ function updateGo(){
   if ($("docRun")) $("docRun").disabled = !!ctl || !(sample || (!inViewer && $("apiKey").value.trim()));
   $("repBtn").disabled = !!ctl || !(relF().length || history.length) || !(sample || (!inViewer && $("apiKey").value.trim()));
 }
-// chave: no computador (localStorage) só se "Lembrar" estiver marcado; senão, só nesta aba (sessionStorage)
-const keyRemember = () => load("sst_key_rem") !== "0";
-function saveKey(v){
-  try{ sessionStorage.setItem("sst_api_key", v || ""); }catch(e){}
-  store("sst_api_key", keyRemember() && v ? v : null);
-}
-function loadKey(){ let v = null; try{ v = sessionStorage.getItem("sst_api_key"); }catch(e){} return v || load("sst_api_key") || ""; }
+// chave: só nesta aba (sessionStorage). Nunca no localStorage, que é compartilhado com os outros projetos deste endereço.
+store("sst_api_key", null); store("sst_key_rem", null); // apaga a que versões anteriores deixaram salva
+function saveKey(v){ try{ v ? sessionStorage.setItem("sst_api_key", v) : sessionStorage.removeItem("sst_api_key"); }catch(e){} }
+function loadKey(){ try{ return sessionStorage.getItem("sst_api_key") || ""; }catch(e){ return ""; } }
 $("apiKey").addEventListener("input", e => { saveKey(e.target.value.trim()); geminiModel = null; updateGo(); if (!inViewer) showProvider(); });
-$("keyRem").checked = keyRemember();
-$("keyRem").onchange = e => { store("sst_key_rem", e.target.checked ? null : "0"); saveKey($("apiKey").value.trim()); setStatus(e.target.checked ? "A chave ficará salva neste computador." : "A chave não fica salva: vale só enquanto esta aba estiver aberta."); };
 function showProvider(){ const k = $("apiKey").value.trim(); setMode(!k ? "navegador · informe a chave" : provider() === "claude" ? "navegador + Claude" : "navegador + Gemini"); }
 
 function parseJSON(text){
@@ -3587,7 +3579,7 @@ $("monBtn").onclick = () => mon ? stopMon() : startMon();
 // um clique: liga a câmera (se preciso), marca as 4 situações, intervalo de 1 min e começa a monitorar
 $("watchBtn").onclick = async () => {
   if (mon){ stopMon(); return; }
-  if (!sample && !$("apiKey").value.trim()){ setStatus("Informe a chave da API (Gemini ou Claude) para monitorar.", true); $("keyDet").open = true; $("apiKey").focus(); return; }
+  if (!sample && !$("apiKey").value.trim()){ setStatus("Informe a chave da API do Claude para monitorar.", true); $("keyDet").open = true; $("apiKey").focus(); return; }
   if (!stream && !phoneRelay()){
     setStatus("Ligando a câmera…");
     if (qr?.ok && phoneStream) usePhoneCam(); else await pickCam($("camSel").value);
